@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cody Vachon - E-Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+        }
+
+        .section-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .section-title {
+            position: relative;
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -8px;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: #4a90e2;
+            border-radius: 9999px;
+        }
+
+        .card {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-link.active {
+            color: #4a90e2;
+            font-weight: 600;
+        }
+
+        /* Custom scroll-margin-top for each section based on fixed header/sidebar */
+        #home { scroll-margin-top: 0; }
+        #about { scroll-margin-top: 2rem; }
+        #projects { scroll-margin-top: 2rem; }
+        #education { scroll-margin-top: 2rem; }
+        #resume { scroll-margin-top: 2rem; }
+        #contact { scroll-margin-top: 2rem; }
+        
+        @media (min-width: 768px) {
+            .main-content {
+                margin-left: 16rem; /* Match sidebar width */
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex min-h-screen">
+
+    <!-- Vertical Sidebar Navigation -->
+    <aside class="w-64 bg-white shadow-xl fixed top-0 left-0 h-full p-6 flex flex-col items-center z-50 transition-transform -translate-x-full md:translate-x-0" id="sidebar">
+        <div class="w-full flex justify-end md:hidden">
+            <button id="close-sidebar" class="text-gray-600 hover:text-gray-900 focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+        <div class="flex-shrink-0 mt-6">
+            <img class="h-32 w-32 rounded-full mx-auto object-cover border-4 border-white shadow-lg" src="ProfilePicture200x200.jpg" alt="Profile Picture">
+        </div>
+        <h2 class="text-xl md:text-2xl font-bold text-gray-900 mt-4 text-center">Cody Vachon</h2>
+        <h3 class="text-sm md:text-base text-gray-500 mt-1 text-center font-semibold">Aspiring Software Engineer/Analyst</h3>
+
+        <nav class="mt-8 flex-grow w-full">
+            <ul class="space-y-4">
+                <li><a href="#home" class="nav-link block text-gray-600 hover:text-blue-500 font-medium transition-colors py-2 px-4 rounded-lg hover:bg-gray-100">Home</a></li>
+                <li><a href="#about" class="nav-link block text-gray-600 hover:text-blue-500 font-medium transition-colors py-2 px-4 rounded-lg hover:bg-gray-100">About Me</a></li>
+                <li><a href="#projects" class="nav-link block text-gray-600 hover:text-blue-500 font-medium transition-colors py-2 px-4 rounded-lg hover:bg-gray-100">Projects</a></li>
+                <li><a href="#education" class="nav-link block text-gray-600 hover:text-blue-500 font-medium transition-colors py-2 px-4 rounded-lg hover:bg-gray-100">Education</a></li>
+                <li><a href="#resume" class="nav-link block text-gray-600 hover:text-blue-500 font-medium transition-colors py-2 px-4 rounded-lg hover:bg-gray-100">Resume</a></li>
+                <li><a href="#contact" class="nav-link block text-gray-600 hover:text-blue-500 font-medium transition-colors py-2 px-4 rounded-lg hover:bg-gray-100">Contact</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-grow main-content p-4 md:p-8">
+        <!-- Mobile Menu Button -->
+        <div class="md:hidden fixed top-4 left-4 z-40">
+            <button id="open-sidebar" class="bg-white p-2 rounded-lg shadow-md focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+
+        <main class="container mx-auto">
+            <!-- Home Section -->
+            <section id="home" class="section-container min-h-[calc(100vh-6rem)] flex items-center justify-center text-center pt-24 md:pt-0">
+                <div>
+                    <h2 class="text-4xl md:text-6xl font-extrabold text-gray-900 mt-2 leading-tight">Cody Vachon</h2>
+                    <h3 class="text-lg md:text-2xl font-semibold text-gray-700 mt-2">Respiratory Therapist Seeking Developer/Analyst Role</h3>
+                    <p class="mt-6 max-w-2xl mx-auto text-gray-600 text-base md:text-lg leading-relaxed">
+                        With a strong background in high-stress, fast-paced critical care, I bring a unique blend of problem-solving and meticulous attention to detail to the world of technology. I'm a recent Computer Science and Information Technology graduate with a passion for algorithmic problem-solving and data analysis, and I am actively seeking an entry-level role in software engineering or database architecture.
+                    </p>
+                    <div class="mt-8 flex flex-wrap justify-center gap-4">
+                        <a href="#projects" class="bg-blue-600 text-white font-medium py-3 px-6 rounded-full shadow-lg hover:bg-blue-700 transition-colors">View My Projects</a>
+						<a href="Website-Resume.pdf" target="_blank" class="border border-gray-300 text-gray-700 font-medium py-3 px-8 rounded-full hover:bg-gray-200 transition-colors">Download Resume (PDF)</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Me Section -->
+            <section id="about" class="bg-white py-16 rounded-lg shadow-lg mt-8">
+                <div class="section-container">
+                    <h2 class="section-title">About Me</h2>
+                    <div class="grid md:grid-cols-2 gap-8 items-center">
+                        <div class="text-gray-600 leading-relaxed">
+                            <p class="mb-4">My career transition from critical healthcare to technology is driven by a passion for logical problem-solving and a deep interest in data and systems. My experience as a Registered Respiratory Therapist and ECMO Specialist has honed my ability to perform under pressure, manage complex systems, and communicate effectively—skills that are directly transferable to software engineering and database administration.</p>
+                            <p>This e-portfolio showcases how my diverse background and formal education in computer science have prepared me to make a meaningful impact in the tech industry. I am an <span class="font-bold">Investigative, Logical, and Numerical</span> individual, and I am committed to using my unique blend of skills to solve complex problems and build robust, efficient solutions.</p>
+                        </div>
+                        <div class="card p-6 md:p-8">
+                            <h3 class="text-xl font-bold text-gray-900 mb-4 text-center">Personal Interests &amp; Strengths</h3>
+                            <ul class="space-y-4 text-sm md:text-base text-gray-700">
+                                <li><span class="font-semibold text-blue-500">Problem-Solving:</span> Passionate about algorithmic and complex problem-solving.</li>
+                                <li><span class="font-semibold text-blue-500">Data Analysis:</span> Enjoy organizing digital information, research, and data modeling.</li>
+                                <li><span class="font-semibold text-blue-500">Learning:</span> A continuous learner with a drive to acquire new skills and knowledge.</li>
+                                <li><span class="font-semibold text-blue-500">Holland Code (ISC):</span> Investigative (45%), Social (18%), Conventional (14%). My strong investigative nature drives my logical and analytical approach.</li>
+                                <li><span class="font-semibold text-blue-500">Inclinations:</span> Logical, Numerical, and Science-Naturalistic, all of which align perfectly with my career aspirations in tech.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects Section -->
+            <section id="projects" class="bg-white py-16 rounded-lg shadow-lg mt-8">
+                <div class="section-container">
+                    <h2 class="section-title">Projects</h2>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        
+						<!-- Project 1 -->
+                        <div class="card p-6 md:p-8">
+                            <h3 class="text-2xl font-bold text-gray-900">Course Planner with Binary Search Tree</h3>
+                            <p class="text-gray-500 mt-2">Academic Project</p>
+                            <p class="text-gray-600 mt-4 leading-relaxed">
+                                This project, developed in C++, is a course planning and management system for ABC University. It demonstrates the application of data structures and algorithms to solve a real-world data organization problem. The core of the system is a binary search tree (BST), which efficiently stores course information, including course numbers, names, and prerequisites.
+                            </p>
+                            <div class="mt-8 flex justify-center space-x-4">
+                                <a href="https://github.com/cody-v/DSA_AnalysisAndDesign/tree/main" class="bg-blue-600 text-white font-medium py-3 px-8 rounded-full shadow-lg hover:bg-blue-700 transition-colors">View on GitHub</a>
+								<a href="DSA_AnalysisAndDesign-main.zip" target="_blank" class="border border-gray-300 text-gray-700 font-medium py-3 px-8 rounded-full hover:bg-gray-200 transition-colors">Download .zip File</a>
+                            </div>
+                        </div>
+
+                        <!-- Project 2 -->
+                        <div class="card p-6 md:p-8">
+                            <h3 class="text-2xl font-bold text-gray-900">Full-Stack Portfolio &amp; Resume Site</h3>
+                            <p class="text-gray-500 mt-2">Personal Project</p>
+                            <p class="text-gray-600 mt-4 leading-relaxed">
+                                This is a complete, self-built professional portfolio and resume website designed to showcase my skills and projects. Developed as a full-stack application, the site is powered by the Django framework and uses a SQLite database for data persistence. The frontend is built with HTML and CSS, employing modern design principles like responsive web design to ensure a seamless user experience on any device.
+                            </p>
+                            <div class="mt-8 flex justify-center space-x-4">
+                                <a href="https://github.com/cody-v/myWebProject/tree/master" class="bg-blue-600 text-white font-medium py-3 px-8 rounded-full shadow-lg hover:bg-blue-700 transition-colors">View on GitHub</a>
+								<a href="Portfolio_projects-main.zip" target="_blank" class="border border-gray-300 text-gray-700 font-medium py-3 px-8 rounded-full hover:bg-gray-200 transition-colors">Download .zip File</a>
+                            </div>
+                        </div>
+
+                        <!-- Current Projects -->
+                        <div class="card p-6 md:p-8 md:col-span-2">
+                            <h3 class="text-2xl font-bold text-gray-900">Current Work</h3>
+                            <p class="text-gray-500 mt-2">What I'm currently building...</p>
+                            <p class="text-gray-600 mt-4 leading-relaxed">
+                                I am currently developing a full-stack application that leverages my experience in healthcare and data management to create an intuitive system for ECMO circuit data logging and analysis. More details and a link will be available here soon.
+                            </p>
+                            <span class="text-blue-600 font-medium mt-2 block">Coming Soon!</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Education Section -->
+            <section id="education" class="bg-white py-16 rounded-lg shadow-lg mt-8">
+                <div class="section-container">
+                    <h2 class="section-title">Education &amp; Course History</h2>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        
+						<!-- SNHU BA -->
+                        <div class="card p-6 md:p-8 md:col-span-2">
+                            <h3 class="text-xl md:text-2xl font-bold text-gray-900">Southern New Hampshire University</h3>
+                            <p class="text-gray-500 mt-1">2023-2025</p>
+							<p class="text-lg md:text-xl font-semibold text-gray-700 mt-4">General Studies in IT &amp; minor Applied Mathematics (BA)</p>
+                            <ul class="mt-2 space-y-2 text-gray-600">
+                                <li><span class="font-semibold text-gray-800">Key Skills:</span> Applied Statistics for STEM, Database Design &amp; SQL, Linux OS, Software Development Lifecycle, Algorithmic Design, Programming Languages (Java, Python).</li>
+                            </ul>
+							<p class="text-lg md:text-xl font-semibold text-gray-700 mt-4">Relevant Coursework</p>
+                            <p class="mt-2 text-gray-600">
+                                Intro to Structured Database Environments, Intro to Linux Operating System, Foundations in Application Development, Computer Platform Technologies, Fundamentals Informational Technology, Applied Statistics for STEM, Discrete Mathematics, Applied Linear Algebra, Calculus 1 &amp; 2.
+                            </p>
+						</div>
+							
+						<!-- SNHU AS -->
+                        <div class="card p-6 md:p-8">
+                            <h3 class="text-xl md:text-2xl font-bold text-gray-900">Southern New Hampshire University</h3>
+                            <p class="text-gray-500 mt-1">2018-2025</p>
+                            <p class="text-lg md:text-xl font-semibold text-gray-700 mt-4">Computer Science Associate in Science (AS)</p>
+                            <ul class="mt-2 space-y-2 text-gray-600">
+                                <li><span class="font-semibold text-gray-800">Key Skills:</span> Programming Languages (C++, Python), Data Structures &amp; Algorithms, Software Development, Operating Systems. </li>
+                            </ul>
+                            <p class="text-lg md:text-xl font-semibold text-gray-700 mt-4">Relevant Coursework</p>
+                            <p class="mt-2 text-gray-600">
+                                Programming Languages, DSA: Analysis and Design, Database Systems, Software Development Lifecycle, Software Test, Automation QA, Operating Platforms, System Analysis and Design, Intro to Physics: Mechanics.
+                            </p>
+                        </div>
+
+                        <!-- SMCC AS -->
+                        <div class="card p-6 md:p-8">
+                            <h3 class="text-xl md:text-2xl font-bold text-gray-900">Southern Maine Community College</h3>
+                            <p class="text-gray-500 mt-1">2015-2017</p>
+                            <p class="text-lg md:text-xl font-semibold text-gray-700 mt-4">Respiratory Therapy Associate in Science (AS)</p>
+                            <ul class="mt-2 space-y-2 text-gray-600">
+                                <li><span class="font-semibold text-gray-800">Key Skills:</span> Patient care, critical care, ventilator management, ECMO, pathophysiology, clinical reasoning, communication.</li>
+                            </ul>
+                            <p class="text-lg md:text-xl font-semibold text-gray-700 mt-4">Relevant Coursework</p>
+                            <p class="mt-2 text-gray-600">
+                                Pathophysiology, Respiratory Therapy Patient Care, Gas/Humidity/Aerosol Therapy, Cardiopulmonary-Renal Anatomy &amp; Physiology, Pulmonary Assessment Technology, Airway Management with Lab, Clinical Practicums 1-4, Critical Respiratory Care.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Resume/CV Section -->
+            <section id="resume" class="bg-white py-16 rounded-lg shadow-lg mt-8">
+                <div class="section-container">
+                    <h2 class="section-title">Resume &amp; CV</h2>
+                    <div class="text-center">
+                        <p class="text-gray-600 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
+                            Download my full resume and curriculum vitae (CV) to view my complete professional experience, academic achievements, and key skills in detail.
+                        </p>
+                        <div class="mt-8 flex justify-center space-x-4">
+                            <a href="Website-Resume.pdf" target="_blank" class="border border-gray-300 text-gray-700 font-medium py-3 px-8 rounded-full hover:bg-gray-200 transition-colors">Download Resume (PDF)</a>
+                            <a href="CodyVachonCV2025.pdf" target="_blank" class="border border-gray-300 text-gray-700 font-medium py-3 px-8 rounded-full hover:bg-gray-200 transition-colors">Download CV (PDF)</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Contact Section -->
+            <section id="contact" class="bg-white py-16 rounded-lg shadow-lg mt-8 mb-8">
+                <div class="section-container">
+                    <h2 class="section-title">Contact</h2>
+                    <div class="text-center text-gray-600 text-lg md:text-xl">
+                        <p class="mb-2">Feel free to reach out to me or connect with me on LinkedIn.</p>
+                        <p class="font-semibold mt-2">LinkedIn: <a href="https://linkedin.com/in/cody-vachon-6044a9128/" target="_blank" class="text-blue-600 hover:underline">linkedin.com/in/codyvachon</a></p>
+                        <p class="font-semibold mt-2">GitHub: <a href="https://github.com/cody-v" target="_blank" class="text-blue-600 hover:underline">github.com/codyvachon</a></p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="bg-gray-800 text-gray-300 py-6 text-center">
+            <div class="section-container">
+                <p>&copy; 2025 Cody Vachon. All Rights Reserved.</p>
+            </div>
+        </footer>
+    </div>
+    
+    <script>
+        // Sidebar toggle for mobile
+        const sidebar = document.getElementById('sidebar');
+        const openSidebarBtn = document.getElementById('open-sidebar');
+        const closeSidebarBtn = document.getElementById('close-sidebar');
+
+        openSidebarBtn.addEventListener('click', () => {
+            sidebar.classList.remove('-translate-x-full');
+        });
+
+        closeSidebarBtn.addEventListener('click', () => {
+            sidebar.classList.add('-translate-x-full');
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                // Close sidebar on mobile
+                if (window.innerWidth < 768) {
+                    sidebar.classList.add('-translate-x-full');
+                }
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 32,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Highlight active navigation link based on scroll position
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px 0px -50% 0px',
+            threshold: 0
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.id;
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                    });
+                    const activeLink = document.querySelector(`.nav-link[href="#${id}"]`);
+                    if (activeLink) {
+                        activeLink.classList.add('active');
+                    }
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
